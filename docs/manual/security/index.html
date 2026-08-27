@@ -596,6 +596,27 @@
 
 
     <li class="md-nav__item">
+      <a href="../document-insights-development-plan/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    书籍洞察待开发方案
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
       <a href="../code-map/" class="md-nav__link">
 
 
@@ -1162,7 +1183,9 @@
 <h2 id="api-keys">API Keys<a class="headerlink" href="#api-keys" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Never commit API keys, tokens, private keys, signing keys, <code>.env</code> files, or local credentials.</li>
-<li>AI provider keys should be entered through the app settings UI and stored locally.</li>
+<li>AI provider keys should be entered through the app settings UI and stored in macOS Keychain.</li>
+<li>Reader startup, document opening, text selection, and automatic background embedding must not read Keychain. Credential access is deferred until an explicit AI, settings, diagnostics, or connection-test action.</li>
+<li>User-data backups exclude Keychain items and filter both <code>apiKey.*</code> and legacy <code>encryptedApiKey.*</code> preference fields. Restore preserves credentials already present on the current Mac.</li>
 <li>Do not hard-code provider keys in Swift, JavaScript, HTML, shell scripts, docs, app bundles, or tests.</li>
 <li>If a key appears in GitHub Secret Scanning, treat it as exposed even if it was removed from the current branch.</li>
 </ul>

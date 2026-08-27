@@ -739,6 +739,27 @@
 
 
     <li class="md-nav__item">
+      <a href="../document-insights-development-plan/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    书籍洞察待开发方案
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
       <a href="../code-map/" class="md-nav__link">
 
 
@@ -1263,6 +1284,7 @@
 <ul>
 <li><code>mac-app/PDFReaderView.swift</code>: PDFKit view subclass and edge paging events.</li>
 <li><code>mac-app/PDFPagingPolicy.swift</code>: page turn thresholds and duplicate-turn guard.</li>
+<li><code>mac-app/ReaderContentBackend.swift</code>: typed PDFKit/WebKit navigation and zoom adapters.</li>
 <li><code>mac-app/ReaderWindowController+Navigation.swift</code>: page navigation commands.</li>
 </ul>
 <h2 id="epub-and-docx-reading">EPUB And DOCX Reading<a class="headerlink" href="#epub-and-docx-reading" title="Permanent link">&para;</a></h2>
@@ -1270,6 +1292,8 @@
 <li><code>mac-app/DocumentLoading.swift</code>: shared document model and loader entry point.</li>
 <li><code>mac-app/DocumentLoading+EPUB.swift</code>: EPUB package, cover, TOC, and resources.</li>
 <li><code>mac-app/DocumentLoading+DOCX.swift</code>: DOCX paragraph, table, and media rendering.</li>
+<li><code>mac-app/DocumentLoading+DOCXStreaming.swift</code>: cancellable streaming XML rendering.</li>
+<li><code>mac-app/DocumentLoading+DOCXCache.swift</code> and <code>mac-app/DOCXPreparedCache.swift</code>: selective extraction, verified prepared output, concurrent publication, and bounded cache cleanup.</li>
 <li><code>mac-app/DocumentLoading+HTML.swift</code>: generated HTML wrapper and rewriting.</li>
 <li><code>mac-app/Resources/reader-web.js</code>: WebKit reader behavior, selection, and highlights.</li>
 </ul>
@@ -1311,6 +1335,9 @@
 <h2 id="persistence-helpers">Persistence Helpers<a class="headerlink" href="#persistence-helpers" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>mac-app/SQLiteSchemaMigrator.swift</code>: shared SQLite column migration helper used by reading notes and vocabulary records.</li>
+<li><code>mac-app/UserDataBackupService*.swift</code>: validated backup packages and journaled cold-start restoration.</li>
+<li><code>mac-app/AppDelegate+UserDataBackup.swift</code>: File menu backup/restore workflow and startup recovery.</li>
+<li><code>mac-app/LocalEncryptedStore.swift</code>: on-demand Keychain storage for API credentials; credentials are excluded from user-data backups.</li>
 </ul>
 <h2 id="tts-and-read-aloud">TTS And Read Aloud<a class="headerlink" href="#tts-and-read-aloud" title="Permanent link">&para;</a></h2>
 <ul>

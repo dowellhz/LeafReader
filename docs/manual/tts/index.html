@@ -598,6 +598,27 @@
 
 
     <li class="md-nav__item">
+      <a href="../document-insights-development-plan/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    书籍洞察待开发方案
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
       <a href="../code-map/" class="md-nav__link">
 
 
@@ -1214,8 +1235,10 @@
 <li><code>SpeechTextPolicy.swift</code>：TTS 文本归一化、英文候选判断和朗读分段。</li>
 <li><code>SpeechRuntimeResourceManager.swift</code>：运行时安装检测、下载 URL、模型大小、兼容性、暂停/恢复/取消和清理。</li>
 <li><code>RuntimeDownload.swift</code>：URLSession 下载、进度、断点数据和 HTTP 错误处理。</li>
-<li><code>AISettingsPanelController+Speech.swift</code>：设置页里选择、下载、暂停、取消、删除和兼容性警告。</li>
-<li><code>AISettingsPanelController+Build.swift</code>：朗读设置行、模型选择器、状态标签、按钮和进度条。</li>
+<li><code>AISettingsPanelController+Speech.swift</code>：设置页里的运行时选择、语言策略、声音选择和试听。</li>
+<li><code>AISettingsPanelController+SpeechDownloads.swift</code>：运行时状态、下载、暂停、取消、删除、兼容性警告和诊断。</li>
+<li><code>AISettingsPanelController+BuildSpeech.swift</code>：朗读设置行、模型选择器、状态标签、按钮和进度条。</li>
+<li><code>Resources/reader-web-tts.js</code>：WebKit 内容的朗读分段、批次推进和当前范围下划线。</li>
 <li><code>ReaderWindowController+ReadAloud.swift</code>：PDF 和 WebKit 内容的文档级朗读入口。</li>
 <li><code>ReaderWindowController+ReadAloudProgress.swift</code>：朗读时的当前段落下划线和高亮更新。</li>
 <li><code>AIChatPanel+Actions.swift</code>：AI 文本发音，优先本地 TTS，必要时系统语音回退。</li>

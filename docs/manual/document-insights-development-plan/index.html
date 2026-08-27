@@ -1,0 +1,2363 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+
+        <meta name="description" content="Leaf Reader 开发、发布和故障排查文档。">
+
+
+
+        <link rel="canonical" href="https://leafreader.space/manual/document-insights-development-plan/">
+
+
+        <link rel="prev" href="../development-tasks/">
+
+
+        <link rel="next" href="../code-map/">
+
+
+      <link rel="icon" href="../../assets/leaf-reader-icon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.49">
+
+
+
+        <title>书籍洞察待开发方案 - Leaf Reader 文档</title>
+
+
+
+      <link rel="stylesheet" href="../assets/stylesheets/main.6f8fc17f.min.css">
+
+
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+
+
+
+
+
+
+
+
+
+
+
+
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+
+
+
+      <link rel="stylesheet" href="../stylesheets/leafreader.css">
+
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+
+
+
+
+
+
+  </head>
+
+
+
+
+
+
+
+
+
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="light-green">
+
+
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+
+
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+
+    </div>
+    <div data-md-component="announce">
+
+    </div>
+
+
+
+
+
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="https://leafreader.space/" title="Leaf Reader 文档" class="md-header__button md-logo" aria-label="Leaf Reader 文档" data-md-component="logo">
+
+  <img src="../../assets/leaf-reader-icon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Leaf Reader 文档
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+
+              书籍洞察待开发方案
+
+          </span>
+        </div>
+      </div>
+    </div>
+
+
+        <form class="md-header__option" data-md-component="palette">
+
+
+
+
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="light-green"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+
+
+
+
+
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="light-green"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+
+
+</form>
+
+
+
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+
+
+
+      <label class="md-header__button md-icon" for="__search">
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+      <div class="md-header__source">
+        <a href="https://github.com/dowellhz/LeafReader" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    dowellhz/LeafReader
+  </div>
+</a>
+      </div>
+
+  </nav>
+
+</header>
+
+    <div class="md-container" data-md-component="container">
+
+
+
+
+
+
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+
+
+
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://leafreader.space/" title="Leaf Reader 文档" class="md-nav__button md-logo" aria-label="Leaf Reader 文档" data-md-component="logo">
+
+  <img src="../../assets/leaf-reader-icon.png" alt="logo">
+
+    </a>
+    Leaf Reader 文档
+  </label>
+
+    <div class="md-nav__source">
+      <a href="https://github.com/dowellhz/LeafReader" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    dowellhz/LeafReader
+  </div>
+</a>
+    </div>
+
+  <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    首页
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+
+
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+
+
+  <span class="md-ellipsis">
+    语言入口
+  </span>
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            语言入口
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../zh/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    中文
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../en/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    English
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="https://leafreader.space/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    官网
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="https://github.com/dowellhz/LeafReader/releases/download/v1.7.4/LeafReader-1.7.4.pkg" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    下载
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+
+
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+
+
+  <span class="md-ellipsis">
+    入门
+  </span>
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            入门
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    安装与入门
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../shortcuts/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    快捷键
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+
+
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+
+
+  <span class="md-ellipsis">
+    架构
+  </span>
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            架构
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    架构总览
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../feature-map/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    功能地图
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../development-tasks/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    开发任务入口
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--active">
+
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+
+
+
+
+
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+
+
+  <span class="md-ellipsis">
+    书籍洞察待开发方案
+  </span>
+
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+
+      <a href="./" class="md-nav__link md-nav__link--active">
+
+
+  <span class="md-ellipsis">
+    书籍洞察待开发方案
+  </span>
+
+
+      </a>
+
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+
+
+
+
+
+
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      背景
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      产品目标
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      非目标
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      信息架构
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      右侧面板设计
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      书籍洞察主页
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      阅读导读
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="阅读导读">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      空状态
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      阅读状态
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      全书与章节摘要
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      思维导图
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      书架入口
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      状态模型
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      多文件隔离与标识
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      上下文预算
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      文档分析快照
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      持久化模型
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      模型执行上下文
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      来源与覆盖范围
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      安全与隐私
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      主题、布局与辅助功能
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      建议模块边界
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      分阶段开发
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="分阶段开发">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      阶段一：上下文预算和产物存储
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#mvp" class="md-nav__link">
+    <span class="md-ellipsis">
+      阶段二：阅读导读 MVP
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_26" class="md-nav__link">
+    <span class="md-ellipsis">
+      阶段三：章节与全书摘要
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_27" class="md-nav__link">
+    <span class="md-ellipsis">
+      阶段四：思维导图
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_28" class="md-nav__link">
+    <span class="md-ellipsis">
+      阶段五：书架状态
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_29" class="md-nav__link">
+    <span class="md-ellipsis">
+      测试计划
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="测试计划">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#_30" class="md-nav__link">
+    <span class="md-ellipsis">
+      逻辑测试
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_31" class="md-nav__link">
+    <span class="md-ellipsis">
+      持久化测试
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_32" class="md-nav__link">
+    <span class="md-ellipsis">
+      生命周期测试
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      UI 测试
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_33" class="md-nav__link">
+    <span class="md-ellipsis">
+      验证命令
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_34" class="md-nav__link">
+    <span class="md-ellipsis">
+      实现时需要同步的文档
+    </span>
+  </a>
+
+</li>
+
+    </ul>
+
+</nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../code-map/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    代码地图
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../type-index/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    类型索引
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+
+
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+
+
+  <span class="md-ellipsis">
+    功能
+  </span>
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            功能
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../document-loading/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    文档加载
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../reading-notes/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    阅读笔记
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../ai-chat/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    AI 聊天
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../ai-analysis-cache/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    AI 分析缓存
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../word-highlights/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    单词高亮
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../tts/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    TTS 与朗读
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+
+
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+
+
+  <span class="md-ellipsis">
+    发布
+  </span>
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            发布
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../release-process/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    发布流程
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../release-checklist/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    发布检查清单
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../release-runbook/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    发布 Runbook
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    故障排查
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    安全
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+
+
+
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+
+
+
+
+
+
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      背景
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      产品目标
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      非目标
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      信息架构
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      右侧面板设计
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      书籍洞察主页
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      阅读导读
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="阅读导读">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      空状态
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      阅读状态
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      全书与章节摘要
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      思维导图
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      书架入口
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      状态模型
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      多文件隔离与标识
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      上下文预算
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      文档分析快照
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      持久化模型
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      模型执行上下文
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      来源与覆盖范围
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      安全与隐私
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      主题、布局与辅助功能
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      建议模块边界
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      分阶段开发
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="分阶段开发">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      阶段一：上下文预算和产物存储
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#mvp" class="md-nav__link">
+    <span class="md-ellipsis">
+      阶段二：阅读导读 MVP
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_26" class="md-nav__link">
+    <span class="md-ellipsis">
+      阶段三：章节与全书摘要
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_27" class="md-nav__link">
+    <span class="md-ellipsis">
+      阶段四：思维导图
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_28" class="md-nav__link">
+    <span class="md-ellipsis">
+      阶段五：书架状态
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_29" class="md-nav__link">
+    <span class="md-ellipsis">
+      测试计划
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="测试计划">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#_30" class="md-nav__link">
+    <span class="md-ellipsis">
+      逻辑测试
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_31" class="md-nav__link">
+    <span class="md-ellipsis">
+      持久化测试
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_32" class="md-nav__link">
+    <span class="md-ellipsis">
+      生命周期测试
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      UI 测试
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_33" class="md-nav__link">
+    <span class="md-ellipsis">
+      验证命令
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_34" class="md-nav__link">
+    <span class="md-ellipsis">
+      实现时需要同步的文档
+    </span>
+  </a>
+
+</li>
+
+    </ul>
+
+</nav>
+                  </div>
+                </div>
+              </div>
+
+
+
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+
+
+
+
+
+
+
+<h1 id="_1">书籍洞察待开发方案<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p>状态：待开发提案</p>
+<p>范围：阅读导读、章节摘要、全书摘要、思维导图，以及支持这些能力的上下文预算和持久化基础。</p>
+<h2 id="_2">背景<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>Leaf Reader 已经具备选中文本 AI 操作、文档问答、来源回跳、PDF/EPUB/DOCX 文本提取、目录、内容指纹和本地分析缓存。下一阶段可以把一次性的聊天结果扩展为可保存、可复用、可验证来源的“书籍洞察”。</p>
+<p>本方案参考 FolioPaw 的以下思路，但不复制其 Node/React/Docker 架构：</p>
+<ul>
+<li><a href="https://github.com/TGLTommy/FolioPaw/blob/main/backend/src/services/model-context-budget.service.ts">按模型上下文窗口分配输入预算</a></li>
+<li><a href="https://github.com/TGLTommy/FolioPaw/blob/main/backend/src/services/summary.service.ts">章节摘要和分层归并</a></li>
+<li><a href="https://github.com/TGLTommy/FolioPaw/blob/main/backend/src/services/reading-guide.service.ts">目录与正文抽样生成阅读导读</a></li>
+<li><a href="https://github.com/TGLTommy/FolioPaw/blob/main/backend/src/services/mindmap.service.ts">模型输出受限 JSON、应用自行绘制思维导图</a></li>
+</ul>
+<p>Leaf Reader 应保留原生 macOS 架构、Keychain 凭据、内容寻址缓存、来源定位、主题系统和文档生命周期保护。</p>
+<h2 id="_3">产品目标<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li>为当前书籍生成一份可保存的阅读导读。</li>
+<li>按目录生成章节摘要，并由章节摘要合成全书摘要。</li>
+<li>从章节摘要或正文生成结构化思维导图。</li>
+<li>每项洞察都说明分析覆盖范围，并尽可能支持点击来源跳回原文。</li>
+<li>根据模型上下文窗口动态分配输入和输出预算。</li>
+<li>文档内容变化后，不把旧洞察当作当前结果继续使用。</li>
+<li>所有模型请求都由用户主动触发，明确展示会发送的内容范围。</li>
+</ul>
+<h2 id="_4">非目标<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>首个版本不包含：</p>
+<ul>
+<li>自动为刚打开的书籍生成洞察。</li>
+<li>应用启动后自动恢复可能产生费用的模型请求。</li>
+<li>多用户、账号或云端同步。</li>
+<li>整本翻译和双语排版。</li>
+<li>用户可编辑的提示词工作流。</li>
+<li>模型直接生成并执行 HTML、JavaScript 或 SVG。</li>
+<li>新增独立向量数据库或本地 HTTP 服务。</li>
+</ul>
+<h2 id="_5">信息架构<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>现有右侧 AI 面板升级为包含两种模式的工作区：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ReaderAISidePanel
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── 助手 / Assistant
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>│   └── 现有 AIChatPanel
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>└── 书籍洞察 / Book Insights
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    ├── 阅读导读
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    ├── 全书摘要
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    ├── 章节摘要
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    └── 思维导图预览
+</code></pre></div>
+<p>“助手”继续处理即时对话、选区翻译、解释和总结。“书籍洞察”只展示当前书籍的持久化分析产物。两者共享模型设置和来源跳转能力，但不共享 UI 状态或持久化记录类型。</p>
+<p>不在顶部工具栏或底部导航增加新的常驻按钮。用户通过现有 AI 侧栏进入书籍洞察，书架仅提供次级入口和任务状态。</p>
+<h2 id="_6">右侧面板设计<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>面板顶部使用双段切换控件：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>┌────────────────────────────┐
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>│   [ 助手 ]  [ 书籍洞察 ]    │
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>├────────────────────────────┤
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>│                            │
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>│   当前模式内容               │
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>│                            │
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>└────────────────────────────┘
+</code></pre></div>
+<ul>
+<li>中文标签：<code>助手</code>、<code>书籍洞察</code>。</li>
+<li>英文标签：<code>Assistant</code>、<code>Book Insights</code>。</li>
+<li>记住用户上次选择的模式。</li>
+<li>从选中文本动作打开面板时，始终进入“助手”。</li>
+<li>从书架的“查看书籍洞察”进入时，打开书籍并进入“书籍洞察”。</li>
+<li>面板沿用当前 <code>300...520 pt</code> 的可调整宽度和 <code>420 pt</code> 默认宽度。</li>
+<li>在最窄宽度下，同行按钮改为纵向排列，正文和状态不得水平截断。</li>
+</ul>
+<p>现有 <code>AIChatPanel</code> 不直接增加导读、摘要和思维导图控件。应增加外层容器，在模式切换时显示对应子视图。</p>
+<h2 id="_7">书籍洞察主页<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>┌────────────────────────────┐
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>│ 书籍洞察                    │
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>│ Dune · PDF · 1089 页        │
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>│                            │
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>│ ┌ 阅读导读 ─────── 已生成 ┐ │
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>│ │ 主题、结构和阅读建议      │ │
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>│ │ 基于目录及 36 页正文抽样  │ │
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>│ │ [查看导读]        [···]  │ │
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>│ └────────────────────────┘ │
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>│                            │
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>│ ┌ 全书摘要 ─────── 未生成 ┐ │
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>│ │ [生成摘要]              │ │
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>│ └────────────────────────┘ │
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>│                            │
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>│ 章节摘要              3/18 │
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>│ ✓ 第一章  沙丘世界          │
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>│ ✓ 第二章  厄拉科斯          │
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>│ … 第三章  尚未生成          │
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>│ [生成全部章节摘要]          │
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>│                            │
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>│ ┌ 思维导图 ─────── 预览 ┐   │
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>│ │      小型缩略图         │ │
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>│ │ [在独立窗口中打开]      │ │
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>│ └────────────────────────┘ │
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>└────────────────────────────┘
+</code></pre></div>
+<p>卡片信息优先级：</p>
+<ol>
+<li>当前状态。</li>
+<li>分析覆盖范围。</li>
+<li>查看或生成主操作。</li>
+<li>模型、生成时间、重新生成和删除放入更多菜单。</li>
+</ol>
+<p>未生成状态保持低对比度，不使用警告色。运行中使用当前 AI 强调色；失败使用错误色；过期使用主题适配的提醒色。</p>
+<h2 id="_8">阅读导读<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<h3 id="_9">空状态<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>空状态说明导读包含什么，以及会发送哪些内容：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>阅读导读
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>根据目录和正文抽样生成主题概览、全书结构、
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>关键概念、阅读建议和可信度说明。
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>将目录和抽样正文发送给：DeepSeek
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>预计分析范围：目录 + 约 36/1089 页
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>[生成阅读导读]
+</code></pre></div>
+<p>模型服务名称和发送范围必须在发起请求前可见。用户点击生成即表示主动授权本次请求，不额外弹出阻塞式确认框。</p>
+<h3 id="_10">阅读状态<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p>导读详情直接显示在侧边栏：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>‹ 书籍洞察        阅读导读  ···
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>基于目录及 36/1089 页正文抽样
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>生成于今天 14:32
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>核心摘要
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>……
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>全书结构
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>……
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>关键概念
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>……
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>阅读建议
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>……
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>适合与不适合
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>……
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>可信度说明
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>……
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>[第 12 页] [第 186 页] [第 742 页]
+</code></pre></div>
+<ul>
+<li>正文按 Markdown 渲染，但不接受模型返回的任意 HTML。</li>
+<li>来源标签可以跳转并高亮对应位置。</li>
+<li>顶部显示 <code>完整正文</code>、<code>章节覆盖</code> 或 <code>抽样分析</code>。</li>
+<li>更多菜单提供重新生成、复制 Markdown、导出和删除。</li>
+<li>文档内容变化后显示“文档已更新，此导读可能过期”，旧内容可以查看，但不能标记为当前结果。</li>
+</ul>
+<h2 id="_11">全书与章节摘要<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
+<ul>
+<li>全书摘要固定在章节列表上方。</li>
+<li>章节顺序来自当前文档目录。</li>
+<li>没有目录时，首个版本只提供全书摘要，不自动猜测章节边界。</li>
+<li>单击章节进入摘要详情；每行显示未生成、排队中、生成中、已完成、失败或已中断。</li>
+<li>支持单章生成和“生成全部章节摘要”。</li>
+<li>全书摘要优先由已完成且未过期的章节摘要合成。</li>
+<li>缺少部分章节摘要时，必须明确标注覆盖不完整，不能静默生成看似完整的全书摘要。</li>
+<li>每个章节摘要保留来源范围，并可跳转到章节起始位置。</li>
+</ul>
+<h2 id="_12">思维导图<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<p>侧边栏只显示章节选择、状态和缩略图。完整思维导图在可调整大小的非模态窗口中打开，避免阻塞阅读器或压缩正文。</p>
+<p>独立窗口支持：</p>
+<ul>
+<li>缩放、适合窗口和重置视图。</li>
+<li>切换章节。</li>
+<li>导出 PDF；SVG 导出可在安全审计完成后加入。</li>
+<li>点击节点跳转到对应章节或来源位置。</li>
+<li>跟随 <code>original</code>、<code>eyeCare</code>、<code>dark</code> 主题。</li>
+</ul>
+<p>模型只能返回受限结构化数据：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;中心主题&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="nt">&quot;children&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">      </span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;一级分支&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">      </span><span class="nt">&quot;sourceIDs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;source-1&quot;</span><span class="p">],</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">      </span><span class="nt">&quot;children&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">        </span><span class="p">{</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">          </span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;二级节点&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">          </span><span class="nt">&quot;sourceIDs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;source-2&quot;</span><span class="p">]</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">      </span><span class="p">]</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">  </span><span class="p">]</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="p">}</span>
+</code></pre></div>
+<p>应用负责限制层级、节点数、文本长度和来源数量，并使用本地布局算法绘制。模型返回的 HTML、脚本、CSS 或 SVG 一律不执行。</p>
+<h2 id="_13">书架入口<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<p>书架不为每张卡片增加一组永久按钮：</p>
+<ul>
+<li>生成任务运行时显示小型 <code>分析中 42%</code> 状态。</li>
+<li>已有当前版本导读时显示低对比度 <code>导读已就绪</code>。</li>
+<li>未分析的书籍不显示“未分析”徽标。</li>
+<li>右键菜单增加“查看书籍洞察”。</li>
+<li>已生成内容可以通过右键菜单重新生成或清理。</li>
+<li>批量生成、文件夹和整本翻译不属于首个版本。</li>
+</ul>
+<h2 id="_14">状态模型<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>未生成 -&gt; 排队中 -&gt; 生成中 -&gt; 已完成
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>                       |-&gt; 已取消
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>                       |-&gt; 失败 -&gt; 重试
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>                       |-&gt; 应用退出 -&gt; 已中断 -&gt; 用户继续
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>已完成 + 内容指纹变化 -&gt; 已过期 -&gt; 用户重新生成
+</code></pre></div>
+<p>规则：</p>
+<ul>
+<li>收起面板或继续翻页不取消任务。</li>
+<li>切换文档后任务可以继续，但完成结果只能写入其原始文档身份。</li>
+<li>关闭当前文档或窗口时取消仅由窗口拥有、且不能安全移交的临时工作。</li>
+<li>应用退出后不自动重新发送模型请求。</li>
+<li>下次启动把未完成任务显示为“已中断”，由用户主动继续。</li>
+<li>取消、失败、陈旧或被丢弃的异步结果必须释放临时资源。</li>
+<li>生成回调必须校验任务 ID、文档身份、内容指纹和生成代际。</li>
+</ul>
+<h2 id="_15">多文件隔离与标识<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
+<p>多个文件同时存在分析任务、缓存核查或失败结果时，所有状态和操作必须明确显示所属文件，不能使用缺少上下文的“生成中”“检查失败”或“需要更新”。</p>
+<p>要求：</p>
+<ul>
+<li>每个任务和产物必须同时关联稳定 <code>documentID</code>、<code>contentFingerprint</code> 和用于显示的文件名称。</li>
+<li>书架进度、任务列表、错误提示、取消确认和清理确认都显示书名或文件名。</li>
+<li>两个文件显示标题相同时，追加文件类型；仍无法区分时，再显示经过缩略的父目录或文件名。</li>
+<li>面板查看当前书籍时可以省略重复书名，但跨文件汇总、后台通知和诊断结果不能省略。</li>
+<li>批量核查结果按文件分组，每行显示文件、检查项、状态和可执行操作；不得只给出一个无法定位的总计。</li>
+<li>来源跨越多个文件时，每个来源标签同时显示文件名称和页码或章节位置。</li>
+<li>日志使用非敏感的文档 ID 和文件名区分任务，不记录完整用户路径或文档正文。</li>
+<li>任何读取、更新、取消、重试或删除操作都必须用文档 ID 限定，不能依赖当前窗口正在显示的文件。</li>
+</ul>
+<p>示例：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Dune.pdf
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>  阅读导读       已完成
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>  第三章摘要     生成中 42%
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>Dune.epub
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>  阅读导读       已过期
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>  第三章摘要     未生成
+</code></pre></div>
+<p>如果多个文件核查只产生一个全局结论，结论前仍应列出每个文件的结果，最后再汇总成功、警告和失败数量。</p>
+<h2 id="_16">上下文预算<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h2>
+<p>新增纯策略类型 <code>AIContextBudgetPolicy</code>。输入至少包括：</p>
+<ul>
+<li>模型声明的上下文窗口。</li>
+<li>系统提示词的估算 token 数。</li>
+<li>任务期望的最大输出。</li>
+<li>当前问题和必要元数据。</li>
+<li>任务类型。</li>
+</ul>
+<p>预算顺序：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>上下文窗口
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>- 安全余量
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>- 系统提示词
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>- 任务元数据
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>- 预留输出
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>= 可用正文预算
+</code></pre></div>
+<p>正文预算按任务分配：</p>
+<ul>
+<li>阅读导读：目录、首尾内容、章节起始内容、全书均匀抽样。</li>
+<li>章节摘要：当前章节完整内容，超限时按段落分块并分层归并。</li>
+<li>全书摘要：优先使用章节摘要；没有章节摘要时使用均匀抽样并明确覆盖范围。</li>
+<li>思维导图：优先使用对应章节摘要，必要时先生成中间摘要。</li>
+</ul>
+<p>不得只按 Swift <code>String.count</code> 使用一组固定上限覆盖所有模型。token 估算不需要绑定特定 tokenizer，但必须对 ASCII、中文和混合文本提供保守估算，并有边界测试。</p>
+<h2 id="_17">文档分析快照<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h2>
+<p>新增 UI 无关的 <code>DocumentAnalysisSnapshot</code> 值类型，统一 PDF、EPUB 和 DOCX：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>DocumentAnalysisSnapshot
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>- documentID
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>- contentFingerprint
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>- title
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>- format
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>- locationCount
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>- tableOfContents
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>- textSections
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>- sourceLocations
+</code></pre></div>
+<ul>
+<li>PDF 可以复用内容寻址的文本快照。</li>
+<li>EPUB/DOCX 使用已清理的纯文本和稳定章节/进度位置。</li>
+<li>快照构建必须在后台进行，并支持取消和代际校验。</li>
+<li>UI 首次可见内容优先，不能为了生成洞察阻塞打开文档。</li>
+<li>快照和产物的身份必须包含内容指纹，不能只依赖路径、文件大小或修改时间。</li>
+</ul>
+<h2 id="_18">持久化模型<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h2>
+<p>建议新增独立 SQLite 表 <code>document_ai_artifacts</code>，不复用聊天记录或 embedding 缓存表。</p>
+<p>概念字段：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>document_id</code></td>
+<td>稳定文档身份。</td>
+</tr>
+<tr>
+<td><code>content_fingerprint</code></td>
+<td>生成时的内容指纹。</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>readingGuide</code>、<code>chapterSummary</code>、<code>bookSummary</code>、<code>mindMap</code>。</td>
+</tr>
+<tr>
+<td><code>scope_id</code></td>
+<td>全书或稳定章节标识。</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>章节或产物标题。</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>排队、生成、完成、失败、取消或中断。</td>
+</tr>
+<tr>
+<td><code>content_markdown</code></td>
+<td>导读和摘要正文。</td>
+</tr>
+<tr>
+<td><code>structured_payload</code></td>
+<td>经过验证的思维导图 JSON。</td>
+</tr>
+<tr>
+<td><code>coverage_payload</code></td>
+<td>完整、章节或抽样范围。</td>
+</tr>
+<tr>
+<td><code>sources_payload</code></td>
+<td>可跳转来源位置和摘要。</td>
+</tr>
+<tr>
+<td><code>provider_id</code></td>
+<td>生成使用的服务类型。</td>
+</tr>
+<tr>
+<td><code>model_id</code></td>
+<td>生成使用的模型。</td>
+</tr>
+<tr>
+<td><code>prompt_version</code></td>
+<td>提示词兼容版本。</td>
+</tr>
+<tr>
+<td><code>error_code</code> / <code>error_message</code></td>
+<td>可诊断失败信息。</td>
+</tr>
+<tr>
+<td><code>created_at</code> / <code>updated_at</code></td>
+<td>生命周期时间。</td>
+</tr>
+</tbody>
+</table>
+<p>唯一键应覆盖 <code>document_id + kind + scope_id</code>。内容指纹不作为唯一键，以便识别并展示旧版本产物。</p>
+<p>实现要求：</p>
+<ul>
+<li>Schema 迁移必须通过 <code>SQLiteSchemaMigrator</code>，保持 additive 和 idempotent。</li>
+<li>多语句写入必须使用已检查的事务边界。</li>
+<li>JSON 编码必须在修改内存状态或执行持久化语句前完成。</li>
+<li>替换生成结果失败时保留旧的已完成内容。</li>
+<li>不在表中保存 API Key、授权头、完整请求或未裁剪的用户文档正文。</li>
+</ul>
+<h2 id="_19">模型执行上下文<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h2>
+<p>每个生成任务启动时冻结以下信息：</p>
+<ul>
+<li>Provider 和 endpoint 身份。</li>
+<li>模型 ID。</li>
+<li>上下文窗口。</li>
+<li>提示词版本。</li>
+<li>任务 ID 和生成代际。</li>
+</ul>
+<p>用户随后切换模型设置时，正在运行的任务继续使用启动时快照，不能在一次分块摘要中混用多个模型。凭据仍按请求需要从 Keychain 读取，不复制到任务记录或 SQLite。</p>
+<p>同一模型服务的长任务默认串行执行。未来可以增加显式并发设置，但首个版本不应让批量章节摘要同时发起大量请求。</p>
+<h2 id="_20">来源与覆盖范围<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h2>
+<p>来源记录应复用或抽象现有 AI 来源定位能力，至少支持：</p>
+<ul>
+<li>PDF 页码和可选文本范围。</li>
+<li>EPUB/DOCX 章节或阅读进度位置。</li>
+<li>来源摘录及其内容哈希。</li>
+<li>章节标题。</li>
+</ul>
+<p>生成产物不能假装逐句引用。首个版本允许：</p>
+<ul>
+<li>阅读导读记录“用于分析的来源集合”。</li>
+<li>章节摘要记录章节范围。</li>
+<li>思维导图节点引用一个或多个来源 ID。</li>
+</ul>
+<p>如果模型正文中的页码无法可靠映射，只展示已验证的来源集合，不把模型自行输出的页码自动转成可点击链接。</p>
+<h2 id="_21">安全与隐私<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h2>
+<ul>
+<li>所有生成动作都必须由用户主动触发。</li>
+<li>发起请求前显示服务名称和发送范围。</li>
+<li>API Key 继续保存在 Keychain，洞察数据库和备份不得包含凭据。</li>
+<li>日志不得记录文档正文、完整请求、响应正文或授权信息。</li>
+<li>Markdown 使用现有安全渲染路径。</li>
+<li>思维导图只接受经过结构和大小验证的 JSON。</li>
+<li>限制章节数、节点数、JSON 字节数、摘要长度和缓存总量。</li>
+<li>删除当前书籍 AI 数据时，应把书籍洞察纳入明确的可选删除范围。</li>
+<li>用户数据备份是否包含已生成洞察需要单独确认；默认建议包含文本产物、不包含可重新生成的 embedding。</li>
+</ul>
+<h2 id="_22">主题、布局与辅助功能<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h2>
+<ul>
+<li>所有新文本通过 <code>AppText.localized(_:_:)</code> 提供中文和英文。</li>
+<li>所有视图覆盖 <code>original</code>、<code>eyeCare</code> 和 <code>dark</code>。</li>
+<li>运行中、失败和过期状态不能只依赖颜色表达。</li>
+<li>图标使用 macOS 12 可用的 SF Symbol；否则提供可用性检查和文本回退。</li>
+<li>图标控件设置符号说明、显式 accessibility label 和主题 tint。</li>
+<li>键盘焦点顺序为模式切换、主操作、内容、更多菜单。</li>
+<li>首个版本不增加全局快捷键，避免与阅读和编辑快捷键冲突。</li>
+<li>动态创建的章节行、来源标签和状态卡片必须参与主题刷新。</li>
+</ul>
+<h2 id="_23">建议模块边界<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h2>
+<p>建议新增或扩展以下聚焦模块，最终命名可以根据实现调整：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>mac-app/
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>├── ReaderAISidePanel.swift
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>├── DocumentInsightsPanelController.swift
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>├── DocumentInsightsPanelController+Cards.swift
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>├── DocumentInsightsPanelController+Navigation.swift
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>├── ReadingGuideView.swift
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>├── SummaryListView.swift
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>├── MindMapWindowController.swift
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>├── MindMapLayout.swift
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>├── DocumentAIArtifact.swift
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>├── DocumentAIArtifactStore.swift
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>├── DocumentAnalysisSnapshot.swift
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>├── AIContextBudgetPolicy.swift
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>└── DocumentInsightsCoordinator.swift
+</code></pre></div>
+<p>边界规则：</p>
+<ul>
+<li><code>AIChatPanel</code> 继续只负责对话。</li>
+<li>UI 不直接执行 SQL 或组装模型请求。</li>
+<li>上下文预算、章节范围、抽样和思维导图验证使用纯函数或值类型。</li>
+<li>文档控制器只负责提供当前文档快照、跳转来源和连接面板。</li>
+<li>单个 Swift 文件不得超过 500 行。</li>
+</ul>
+<h2 id="_24">分阶段开发<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h2>
+<h3 id="_25">阶段一：上下文预算和产物存储<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
+<ul>
+<li>实现 <code>AIContextBudgetPolicy</code>。</li>
+<li>定义 <code>DocumentAIArtifact</code> 和状态模型。</li>
+<li>添加 SQLite schema、迁移和失败路径测试。</li>
+<li>定义统一来源和覆盖范围数据。</li>
+<li>暂不增加用户可见入口。</li>
+</ul>
+<p>完成条件：预算、存储、迁移、替换失败保护和内容指纹失效都有回归测试。</p>
+<h3 id="mvp">阶段二：阅读导读 MVP<a class="headerlink" href="#mvp" title="Permanent link">&para;</a></h3>
+<ul>
+<li>添加“助手 / 书籍洞察”容器。</li>
+<li>实现导读空状态、生成状态、取消、失败、已中断和详情页。</li>
+<li>支持 PDF、EPUB 和 DOCX。</li>
+<li>展示模型服务、发送范围、覆盖范围和来源跳转。</li>
+<li>文档替换或切换时使用代际保护。</li>
+</ul>
+<p>完成条件：用户可以主动生成、关闭面板继续阅读、重新打开书籍查看结果，并识别过期导读。</p>
+<h3 id="_26">阶段三：章节与全书摘要<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h3>
+<ul>
+<li>根据目录生成稳定章节范围。</li>
+<li>实现分块摘要和多层归并。</li>
+<li>支持单章生成、顺序批量生成、取消和中断恢复。</li>
+<li>从章节摘要合成全书摘要。</li>
+</ul>
+<p>完成条件：长章节不会超过模型上下文；部分章节失败不会损坏已完成结果；全书摘要明确覆盖范围。</p>
+<h3 id="_27">阶段四：思维导图<a class="headerlink" href="#_27" title="Permanent link">&para;</a></h3>
+<ul>
+<li>定义和验证结构化 JSON schema。</li>
+<li>实现确定性本地布局。</li>
+<li>添加侧栏预览和非模态独立窗口。</li>
+<li>支持节点来源跳转和 PDF 导出。</li>
+</ul>
+<p>完成条件：恶意或超大模型输出被拒绝；主题、缩放、辅助功能和导出通过验证。</p>
+<h3 id="_28">阶段五：书架状态<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h3>
+<ul>
+<li>展示运行进度和“导读已就绪”。</li>
+<li>添加“查看书籍洞察”右键入口。</li>
+<li>把洞察数据纳入当前书籍 AI 数据清理流程。</li>
+</ul>
+<p>完成条件：书架没有明显增加视觉噪音，状态与数据库一致，清理操作作用于正确书籍。</p>
+<h2 id="_29">测试计划<a class="headerlink" href="#_29" title="Permanent link">&para;</a></h2>
+<h3 id="_30">逻辑测试<a class="headerlink" href="#_30" title="Permanent link">&para;</a></h3>
+<ul>
+<li>中英文和混合文本 token 预算。</li>
+<li>极小、常见和超大上下文窗口。</li>
+<li>段落分块、硬切分和多层摘要归并。</li>
+<li>有目录、重复目录位置、无目录和异常目录。</li>
+<li>导读首尾、章节起点和全书均匀抽样。</li>
+<li>文档内容替换但路径、大小或时间不变时产物失效。</li>
+<li>模型或提示词版本变化时重新生成策略。</li>
+<li>思维导图层级、节点数、文本长度和恶意字符串验证。</li>
+</ul>
+<h3 id="_31">持久化测试<a class="headerlink" href="#_31" title="Permanent link">&para;</a></h3>
+<ul>
+<li>新安装建表和旧安装增量迁移。</li>
+<li>SQL statement 和 commit 失败时保留旧产物。</li>
+<li>JSON 编码失败时不改变内存或数据库状态。</li>
+<li>完成、失败、取消、中断和过期状态恢复。</li>
+<li>删除单书洞察不会影响其他书籍、聊天、笔记或词汇。</li>
+</ul>
+<h3 id="_32">生命周期测试<a class="headerlink" href="#_32" title="Permanent link">&para;</a></h3>
+<ul>
+<li>生成中切换书籍、替换文档、关闭窗口和退出应用。</li>
+<li>两个同名文件同时生成时，状态、错误、来源和结果能按文件区分。</li>
+<li>多文件核查逐项报告文件名，取消或重试只影响选定文件。</li>
+<li>两个文件具有相同章节 ID 时，产物不会写入另一文件。</li>
+<li>旧任务晚返回时不能覆盖当前结果。</li>
+<li>取消排队任务和正在请求的任务。</li>
+<li>用户切换模型设置后，运行中的任务保持原执行上下文。</li>
+<li>临时快照在成功、失败、取消和过期后都被释放。</li>
+</ul>
+<h3 id="ui">UI 测试<a class="headerlink" href="#ui" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>300 pt</code> 和 <code>520 pt</code> 面板宽度。</li>
+<li>中文和英文标签长度。</li>
+<li>三种阅读主题和运行时主题切换。</li>
+<li>键盘导航、VoiceOver 标签和焦点恢复。</li>
+<li>书架、侧栏和思维导图窗口的动态状态刷新。</li>
+</ul>
+<h2 id="_33">验证命令<a class="headerlink" href="#_33" title="Permanent link">&para;</a></h2>
+<p>实现各阶段时至少运行：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>./tests/run.sh
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>./scripts/check.sh<span class="w"> </span>--no-build
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>./scripts/check_ui_theme.sh<span class="w"> </span>--warnings-as-errors
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>./scripts/check_ui_accessibility.sh
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>./scripts/build_app.sh
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>git<span class="w"> </span>diff<span class="w"> </span>--check
+</code></pre></div>
+<p>涉及 Wiki 代码索引变化后运行：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>./scripts/generate_code_wiki.sh
+</code></pre></div>
+<h2 id="_34">实现时需要同步的文档<a class="headerlink" href="#_34" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>docs/wiki/architecture.md</code></li>
+<li><code>docs/wiki/feature-map.md</code></li>
+<li><code>docs/wiki/development-tasks.md</code></li>
+<li><code>docs/wiki/ai-chat.md</code></li>
+<li><code>docs/wiki/ai-analysis-cache.md</code></li>
+<li>中文和英文用户文档</li>
+</ul>
+<p>本文件是开发提案。功能完成后，应把已落地行为迁移到对应功能文档，并删除已经失效的计划描述。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+              </article>
+            </div>
+
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+
+      </main>
+
+        <footer class="md-footer">
+
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+
+
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+
+</div>
+
+        <div class="md-social">
+
+
+
+
+
+    <a href="https://leafreader.space/" target="_blank" rel="noopener" title="Leaf Reader Website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    </a>
+
+
+
+
+
+    <a href="https://github.com/dowellhz/LeafReader" target="_blank" rel="noopener" title="GitHub Repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+
+</div>
+
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+
+
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.sections", "navigation.top", "search.highlight", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}}</script>
+
+
+      <script src="../assets/javascripts/bundle.88dd0f4e.min.js"></script>
+
+
+  </body>
+</html>

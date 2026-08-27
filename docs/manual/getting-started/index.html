@@ -568,6 +568,15 @@
         <li class="md-nav__item">
   <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
+      备份和恢复用户数据
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
       相关页面
     </span>
   </a>
@@ -705,6 +714,27 @@
 
   <span class="md-ellipsis">
     开发任务入口
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../document-insights-development-plan/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    书籍洞察待开发方案
   </span>
 
 
@@ -1189,6 +1219,15 @@
         <li class="md-nav__item">
   <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
+      备份和恢复用户数据
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
       相关页面
     </span>
   </a>
@@ -1248,7 +1287,7 @@
 <li>如需整本书问答或文档检索，配置 embedding 模型。</li>
 <li>运行连接测试。</li>
 </ol>
-<p>API Key 保存在本机。只有使用 AI 功能时，选中的文本、问题或用于分析的片段才会发送到你配置的模型服务。</p>
+<p>API Key 保存在 macOS Keychain 中。普通启动、打开文档和选择文字不会读取 Keychain；应用只在你实际执行 AI 操作、打开相关设置或运行诊断时读取所需密钥。只有使用 AI 功能时，选中的文本、问题或用于分析的片段才会发送到你配置的模型服务。</p>
 <h2 id="_5">使用翻译和解释<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <ol>
 <li>在书中选中文本。</li>
@@ -1274,7 +1313,14 @@
 <h2 id="_8">检查更新<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
 <p>Leaf Reader 使用 Sparkle 更新通道。发布版本后，可以在应用内检查更新。</p>
 <p>如果更新失败，先看 <a href="../troubleshooting/">故障排查</a>。</p>
-<h2 id="_9">相关页面<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<h2 id="_9">备份和恢复用户数据<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<ul>
+<li>使用“文件 &gt; 备份用户数据...”备份词汇、学习状态、阅读笔记、笔记图片、会话和偏好设置。</li>
+<li>API Key、模型文件和可重建缓存不会写入备份。</li>
+<li>使用“文件 &gt; 恢复用户数据...”选择并验证备份。为避免替换已打开的数据库，恢复会安排在下次启动、Reader 窗口创建之前执行。</li>
+<li>恢复不会覆盖当前 Mac 的 Keychain API Key。</li>
+</ul>
+<h2 id="_10">相关页面<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../feature-map/">功能地图</a></li>
 <li><a href="../shortcuts/">快捷键</a></li>

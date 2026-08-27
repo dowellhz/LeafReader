@@ -598,6 +598,27 @@
 
 
     <li class="md-nav__item">
+      <a href="../document-insights-development-plan/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    书籍洞察待开发方案
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
       <a href="../code-map/" class="md-nav__link">
 
 
@@ -1128,7 +1149,7 @@
 <h2 id="flow">Flow<a class="headerlink" href="#flow" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Open file
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  -&gt; Detect document kind
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>     -&gt; PDF: load with PDFKit
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>     -&gt; PDF: show with PDFKit -&gt; prepare reusable text snapshot in background
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>     -&gt; EPUB: unpack EPUB cache -&gt; build reader HTML -&gt; render in WebKit
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>     -&gt; DOCX: unpack temp DOCX -&gt; build reader HTML -&gt; render in WebKit
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  -&gt; ReaderWindowController
@@ -1138,16 +1159,18 @@
 <li><code>DocumentLoading.swift</code>: document kind, shared readable document types, loader entry point.</li>
 <li><code>DocumentLoading+Archive.swift</code>: unzip, EPUB cache root, archive entry reads.</li>
 <li><code>DocumentLoading+EPUB.swift</code>: EPUB package loading, cover, TOC, resource lookup.</li>
-<li><code>DocumentLoading+DOCX.swift</code>: DOCX paragraph/table/media rendering.</li>
+<li><code>DocumentLoading+DOCX.swift</code>, <code>DocumentLoading+DOCXStreaming.swift</code>, <code>DocumentLoading+DOCXCache.swift</code>: cancellable DOCX streaming preparation and verified prepared-output caching.</li>
 <li><code>DocumentLoading+HTML.swift</code>: HTML rewriting, page wrapper, regex helpers.</li>
+<li><code>PDFDocumentTextSnapshot.swift</code>: content-addressed PDF text snapshot cache and cancellable extraction pacing.</li>
 <li><code>EPUBPackageParser.swift</code>, <code>EPUBPathResolver.swift</code>, <code>EPUBHTMLSanitizer.swift</code>, <code>EPUBTextDecoder.swift</code>: focused EPUB logic helpers.</li>
 </ul>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
 <li>EPUB unpacking is cached under the user cache directory.</li>
-<li>DOCX is unpacked to a temporary directory.</li>
+<li>DOCX prepared output is cached by source-content fingerprint, verified before reuse, and published atomically.</li>
 <li>EPUB and DOCX are rendered through generated HTML in WebKit.</li>
 <li>PDF remains in PDFKit for page navigation and annotation support.</li>
+<li>PDF text extraction runs off the UI path, pauses briefly during reader interaction, and is shared by whole-document AI indexing.</li>
 </ul>
 <h2 id="related-files">Related Files<a class="headerlink" href="#related-files" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1155,7 +1178,10 @@
 <li><code>mac-app/DocumentLoading+Archive.swift</code></li>
 <li><code>mac-app/DocumentLoading+EPUB.swift</code></li>
 <li><code>mac-app/DocumentLoading+DOCX.swift</code></li>
+<li><code>mac-app/DocumentLoading+DOCXStreaming.swift</code></li>
+<li><code>mac-app/DocumentLoading+DOCXCache.swift</code></li>
 <li><code>mac-app/DocumentLoading+HTML.swift</code></li>
+<li><code>mac-app/PDFDocumentTextSnapshot.swift</code></li>
 <li><code>mac-app/ReaderDocumentKind.swift</code></li>
 <li><code>mac-app/Resources/reader-web.js</code></li>
 </ul>

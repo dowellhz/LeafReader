@@ -598,6 +598,27 @@
 
 
     <li class="md-nav__item">
+      <a href="../document-insights-development-plan/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    书籍洞察待开发方案
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
       <a href="../code-map/" class="md-nav__link">
 
 
@@ -839,7 +860,7 @@
         <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
-      复习与数据
+      词元、词形与释义
     </span>
   </a>
 
@@ -848,7 +869,7 @@
         <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
-      存储与高亮恢复
+      复习与数据
     </span>
   </a>
 
@@ -857,7 +878,7 @@
         <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
-      文件入口
+      存储与高亮恢复
     </span>
   </a>
 
@@ -865,6 +886,15 @@
 
         <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      文件入口
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       相关文件
     </span>
@@ -1108,7 +1138,7 @@
         <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
-      复习与数据
+      词元、词形与释义
     </span>
   </a>
 
@@ -1117,7 +1147,7 @@
         <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
-      存储与高亮恢复
+      复习与数据
     </span>
   </a>
 
@@ -1126,7 +1156,7 @@
         <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
-      文件入口
+      存储与高亮恢复
     </span>
   </a>
 
@@ -1134,6 +1164,15 @@
 
         <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      文件入口
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       相关文件
     </span>
@@ -1183,21 +1222,29 @@
 <li>连续复习天数</li>
 </ul>
 <p>估算正确率来自 SRS 的 review count 和 lapse count，是一个轻量进度指标，不是完整的逐次复习历史。</p>
-<h2 id="_4">复习与数据<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_4">词元、词形与释义<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li>英文单词使用系统 NaturalLanguage 的词元和词性结果分组，例如 <code>run</code>、<code>runs</code>、<code>running</code> 会进入同一组。</li>
+<li>分组键同时包含词性，避免把拼写相同但词性不同的词错误合并；无法可靠识别时保持精确拼写分组。</li>
+<li>PDF 只在当前可见页后台查找相关词形。最先保存的形式使用主高亮，其他词形使用较淡的同色高亮。</li>
+<li>PDF 工具栏的眼睛按钮可以显示或隐藏相关词形；用户直接保存的形式始终保留。</li>
+<li>背单词列表会显示词元和已观察到的词形；“查看释义”会关闭背单词面板并在阅读侧栏定位完整释义。</li>
+</ul>
+<h2 id="_5">复习与数据<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>VocabularySRS</code> 负责复习间隔和掌握状态。</li>
 <li>高频、待复习和当前书籍词汇会优先展示给用户。</li>
 <li>单词详情里本地词典标签会和背单词标签复用，避免同一类标签在不同模块重复维护。</li>
 <li>删除单词时，需要同时删除检索依据和关联元数据，避免气泡里删了但后台记录还存在。</li>
 </ul>
-<h2 id="_5">存储与高亮恢复<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<h2 id="_6">存储与高亮恢复<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <ul>
 <li>PDF 单词保存 page index 和 PDF bounds，用于恢复页面上的高亮位置。</li>
 <li>EPUB、DOCX 保存文本上下文、出现序号和滚动进度，用于在重新渲染后定位。</li>
 <li>Web 文本查找会归一化空白字符，提高 HTML 重新排版后的恢复成功率。</li>
 <li>SQLite schema 迁移使用 <code>SQLiteSchemaMigrator.ensureColumn</code>，只在列缺失时添加新列，避免依赖 duplicate-column 错误。</li>
 </ul>
-<h2 id="_6">文件入口<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h2 id="_7">文件入口<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>ReaderWindowController+Vocabulary*.swift</code>：背单词 UI、动作、复习、导出和持久化入口。</li>
 <li><code>ReaderWindowController+VocabularyHighlights.swift</code>：阅读区域单词高亮恢复。</li>
@@ -1207,11 +1254,13 @@
 <li><code>PDFWordRecordStore.swift</code> 和 <code>WebWordRecordStore.swift</code>：PDF/Web 词条模型和包装。</li>
 <li><code>StoredPDFWordRect.swift</code>：PDF 高亮几何信息。</li>
 <li><code>VocabularyLearningStats.swift</code>：当前书籍学习统计。</li>
+<li><code>VocabularyLemmaResolver.swift</code>：保守的英文词元、词性和分组策略。</li>
+<li><code>VocabularyLemmaOccurrenceMatcher.swift</code>：可见 PDF 页的相关词形匹配。</li>
 <li><code>VocabularySRS.swift</code>：SRS 复习规则。</li>
 <li><code>VocabularyExporter.swift</code>：Anki CSV 等导出。</li>
 <li><code>mac-app/Resources/reader-web.js</code>：WebKit 选择、文本范围查找、单词高亮恢复和 AI 来源下划线恢复。</li>
 </ul>
-<h2 id="_7">相关文件<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<h2 id="_8">相关文件<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>mac-app/ReaderWindowController+Vocabulary.swift</code></li>
 <li><code>mac-app/ReaderWindowController+VocabularyHighlights.swift</code></li>

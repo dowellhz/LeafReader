@@ -16,7 +16,7 @@
         <link rel="prev" href="../feature-map/">
 
 
-        <link rel="next" href="../code-map/">
+        <link rel="next" href="../document-insights-development-plan/">
 
 
       <link rel="icon" href="../../assets/leaf-reader-icon.png">
@@ -634,6 +634,24 @@
 </li>
 
         <li class="md-nav__item">
+  <a href="#change-pdf-text-indexing-or-vocabulary-marks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Change PDF Text Indexing Or Vocabulary Marks
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#change-document-loading-or-web-marks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Change Document Loading Or Web Marks
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
   <a href="#change-ai-translation-or-explanations" class="md-nav__link">
     <span class="md-ellipsis">
       Change AI Translation Or Explanations
@@ -688,6 +706,15 @@
 </li>
 
         <li class="md-nav__item">
+  <a href="#change-user-data-backup-restore-or-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      Change User Data Backup, Restore, Or Credentials
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
   <a href="#publish-a-new-version" class="md-nav__link">
     <span class="md-ellipsis">
       Publish A New Version
@@ -700,6 +727,27 @@
 
 </nav>
 
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../document-insights-development-plan/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    书籍洞察待开发方案
+  </span>
+
+
+      </a>
     </li>
 
 
@@ -1115,6 +1163,24 @@
 </li>
 
         <li class="md-nav__item">
+  <a href="#change-pdf-text-indexing-or-vocabulary-marks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Change PDF Text Indexing Or Vocabulary Marks
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#change-document-loading-or-web-marks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Change Document Loading Or Web Marks
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
   <a href="#change-ai-translation-or-explanations" class="md-nav__link">
     <span class="md-ellipsis">
       Change AI Translation Or Explanations
@@ -1169,6 +1235,15 @@
 </li>
 
         <li class="md-nav__item">
+  <a href="#change-user-data-backup-restore-or-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      Change User Data Backup, Restore, Or Credentials
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
   <a href="#publish-a-new-version" class="md-nav__link">
     <span class="md-ellipsis">
       Publish A New Version
@@ -1202,6 +1277,7 @@
 <ul>
 <li><code>mac-app/PDFReaderView.swift</code></li>
 <li><code>mac-app/PDFPagingPolicy.swift</code></li>
+<li><code>mac-app/ReaderContentBackend.swift</code></li>
 <li><code>mac-app/ReaderWindowController+Navigation.swift</code></li>
 </ul>
 <p>Run:</p>
@@ -1212,6 +1288,62 @@
 <li>Duplicate page turns after one scroll gesture.</li>
 <li>Losing native PDFKit scroll or rubber-band behavior.</li>
 <li>Thresholds that work for short pages but fail on long technical books.</li>
+<li>Bypassing the typed reader backend from shared navigation or zoom commands.</li>
+</ul>
+<h2 id="change-pdf-text-indexing-or-vocabulary-marks">Change PDF Text Indexing Or Vocabulary Marks<a class="headerlink" href="#change-pdf-text-indexing-or-vocabulary-marks" title="Permanent link">&para;</a></h2>
+<p>Start with:</p>
+<ul>
+<li><code>mac-app/PDFDocumentTextSnapshot.swift</code></li>
+<li><code>mac-app/PDFDocumentAgentIndex.swift</code></li>
+<li><code>mac-app/ReaderWindowController+PDFTextSnapshot.swift</code></li>
+<li><code>mac-app/ReaderWindowController+VocabularyHighlights.swift</code></li>
+<li><code>mac-app/TextQuoteAnchor.swift</code></li>
+<li><code>mac-app/WordRecordSQLiteRowMapper.swift</code></li>
+<li><code>mac-app/WordRecordSQLiteStore.swift</code></li>
+</ul>
+<p>Run:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>./tests/run.sh
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>./scripts/check.sh<span class="w"> </span>--no-build
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>./scripts/build_app.sh
+</code></pre></div>
+<p>Watch for:</p>
+<ul>
+<li>Materializing annotations for every PDF page instead of only visible pages.</li>
+<li>Letting a stale annotation batch or text snapshot mutate a replacement document.</li>
+<li>Reusing cached PDF text after source bytes change while path, timestamp, or size stay unchanged.</li>
+<li>Continuing background PDF extraction or indexing during active scrolling, zooming, or page turns.</li>
+<li>Changing the text normalization used by an anchor without a versioned compatibility policy.</li>
+<li>Adding SQLite anchor fields without keeping select columns, decode indexes, insert columns, and bindings aligned.</li>
+<li>Dropping the stored-rectangle fallback required by vocabulary records created before semantic anchors existed.</li>
+</ul>
+<h2 id="change-document-loading-or-web-marks">Change Document Loading Or Web Marks<a class="headerlink" href="#change-document-loading-or-web-marks" title="Permanent link">&para;</a></h2>
+<p>Start with:</p>
+<ul>
+<li><code>mac-app/DocumentLoading.swift</code></li>
+<li><code>mac-app/DocumentLoading+Archive.swift</code></li>
+<li><code>mac-app/DocumentLoading+DOCXStreaming.swift</code></li>
+<li><code>mac-app/DocumentLoading+DOCXCache.swift</code></li>
+<li><code>mac-app/DOCXPreparedCache.swift</code></li>
+<li><code>mac-app/ReaderWindowController+DocumentLoading.swift</code></li>
+<li><code>mac-app/Resources/reader-web-text.js</code></li>
+<li><code>mac-app/Resources/reader-web-marks.js</code></li>
+<li><code>mac-app/Resources/reader-web-search.js</code></li>
+</ul>
+<p>Run:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>./tests/run.sh
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>./scripts/check.sh<span class="w"> </span>--no-build
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>./scripts/build_app.sh
+</code></pre></div>
+<p>Watch for:</p>
+<ul>
+<li>A superseded EPUB or DOCX load mutating the current document or leaving temporary resources behind.</li>
+<li>Reusing prepared DOCX output after the source bytes change, even when path, size, or timestamp are unchanged.</li>
+<li>Publishing an incomplete DOCX cache entry after cancellation or extraction failure.</li>
+<li>Extracting unrelated DOCX package entries or letting prepared cache data exceed its byte quota.</li>
+<li>Letting concurrent DOCX builders replace a complete cache entry with partial output.</li>
+<li>Forgetting to invalidate normalized Web text indexes after a DOM text mutation.</li>
+<li>Relying on CSS Custom Highlight without retaining the DOM-span fallback required by older WebKit versions.</li>
+<li>Starting PDF table-of-contents, cover, or persisted-mark restoration before the first visible reader update.</li>
 </ul>
 <h2 id="change-ai-translation-or-explanations">Change AI Translation Or Explanations<a class="headerlink" href="#change-ai-translation-or-explanations" title="Permanent link">&para;</a></h2>
 <p>Start with:</p>
@@ -1223,7 +1355,7 @@
 <li><code>mac-app/AIPrompts.json</code></li>
 </ul>
 <p>Run:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>./scripts/check.sh<span class="w"> </span>--no-build
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>./scripts/check.sh<span class="w"> </span>--no-build
 </code></pre></div>
 <p>Watch for:</p>
 <ul>
@@ -1244,15 +1376,17 @@
 <li><code>mac-app/ExportPanelSupport.swift</code></li>
 </ul>
 <p>Run:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>./scripts/check.sh<span class="w"> </span>--no-build
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>./scripts/check_ui_theme.sh<span class="w"> </span>--warnings-as-errors
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>./scripts/build_app.sh
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>./scripts/check.sh<span class="w"> </span>--no-build
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>./scripts/check_ui_theme.sh<span class="w"> </span>--warnings-as-errors
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>./scripts/check_ui_accessibility.sh
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>./scripts/build_app.sh
 </code></pre></div>
 <p><code>build_app.sh</code> defaults to <code>--debug --arm64</code> for faster daily iteration. Use <code>./scripts/build_app.sh --release --universal</code> only when checking release-style architecture output.</p>
 <p>UI rule:</p>
 <ul>
 <li>Every new visible control must define or inherit colors for all reader modes: original, eyeCare, and dark.</li>
 <li>Icon-only buttons must set <code>contentTintColor</code> from the active theme, not a fixed system color.</li>
+<li>Icon-only buttons must pass localized text into both the symbol accessibility description and the control accessibility label.</li>
 <li>Controls created after startup must use the current theme at creation time and must also be updated by the surface's theme refresh path.</li>
 <li>If a control is inside a dynamic row, bubble, note, or popup accessory view, theme refresh must walk existing subviews and update it.</li>
 <li>Save panels and other macOS accessory views should hide irrelevant system fields, such as tags, when they are not part of the app workflow.</li>
@@ -1275,7 +1409,7 @@
 <li><code>mac-app/AISettingsPanelController+ModelEmbedding.swift</code></li>
 </ul>
 <p>Run:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>./scripts/check.sh<span class="w"> </span>--no-build
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>./scripts/check.sh<span class="w"> </span>--no-build
 </code></pre></div>
 <p>Watch for:</p>
 <ul>
@@ -1293,7 +1427,7 @@
 <li><code>mac-app/WordRecordSQLiteStore.swift</code></li>
 </ul>
 <p>Run:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>./scripts/check.sh<span class="w"> </span>--no-build
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>./scripts/check.sh<span class="w"> </span>--no-build
 </code></pre></div>
 <p>Watch for:</p>
 <ul>
@@ -1318,9 +1452,9 @@
 <li>See <code>docs/wiki/tts.md</code> for the full TTS code map, runtime rules, and release packaging notes.</li>
 </ul>
 <p>Run:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>./tests/run.sh
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>./scripts/build_app.sh<span class="w"> </span>--release<span class="w"> </span>--universal
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>./scripts/audit_app_bundle.sh
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>./tests/run.sh
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>./scripts/build_app.sh<span class="w"> </span>--release<span class="w"> </span>--universal
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>./scripts/audit_app_bundle.sh
 </code></pre></div>
 <p>Watch for:</p>
 <ul>
@@ -1339,13 +1473,39 @@
 <li><code>mac-app/ReaderWindowController+DocumentShelf.swift</code></li>
 </ul>
 <p>Run:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>./scripts/check.sh<span class="w"> </span>--no-build
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>./scripts/check.sh<span class="w"> </span>--no-build
 </code></pre></div>
 <p>Watch for:</p>
 <ul>
 <li>Moved files losing stable identity.</li>
+<li>Replacement content inheriting state because identity uses only path, size, or modification time.</li>
 <li>Sorting or import behavior changing without test coverage.</li>
 <li>Shelf actions clearing the wrong document data.</li>
+</ul>
+<h2 id="change-user-data-backup-restore-or-credentials">Change User Data Backup, Restore, Or Credentials<a class="headerlink" href="#change-user-data-backup-restore-or-credentials" title="Permanent link">&para;</a></h2>
+<p>Start with:</p>
+<ul>
+<li><code>mac-app/UserDataBackupModels.swift</code></li>
+<li><code>mac-app/UserDataBackupService.swift</code></li>
+<li><code>mac-app/UserDataBackupService+Restore.swift</code></li>
+<li><code>mac-app/AppDelegate+UserDataBackup.swift</code></li>
+<li><code>mac-app/LocalEncryptedStore.swift</code></li>
+<li><code>mac-app/EmbeddingClient.swift</code></li>
+</ul>
+<p>Run:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>./tests/run.sh
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>./scripts/check.sh<span class="w"> </span>--no-build
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>./scripts/check_ui_theme.sh<span class="w"> </span>--warnings-as-errors
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>./scripts/build_app.sh
+</code></pre></div>
+<p>Watch for:</p>
+<ul>
+<li>Including API keys, legacy credential preference fields, caches, model downloads, or document text caches in a backup.</li>
+<li>Restoring SQLite files after store singletons have opened them; restore must run during cold startup.</li>
+<li>Accepting undeclared files, symbolic links, escaping paths, excessive entry counts, oversized payloads, checksum mismatches, or failed SQLite integrity checks.</li>
+<li>Applying only part of a restore without retaining a durable rollback journal.</li>
+<li>Deleting current-machine credentials while applying preferences from another backup.</li>
+<li>Reading Keychain merely because the reader opened a document, selected text, or scheduled automatic background work.</li>
 </ul>
 <h2 id="publish-a-new-version">Publish A New Version<a class="headerlink" href="#publish-a-new-version" title="Permanent link">&para;</a></h2>
 <p>Start with:</p>
@@ -1358,13 +1518,15 @@
 <li><code>docs/index.html</code></li>
 </ul>
 <p>Run:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>./scripts/check.sh
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>./scripts/update_wiki.sh<span class="w"> </span>--push
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>./scripts/check.sh
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>./scripts/update_wiki.sh<span class="w"> </span>--push
 </code></pre></div>
 <p>Watch for:</p>
 <ul>
 <li>Version references disagreeing between <code>Info.plist</code>, <code>README.md</code>, website, and appcast.</li>
 <li>Package signing or notarization failures.</li>
+<li>Pushing an appcast before the referenced GitHub Release asset is public and checksum-verified.</li>
+<li>Leaving a draft release or remote tag behind after a pre-publication failure.</li>
 <li>Sparkle update check failing after publishing.</li>
 </ul>
 

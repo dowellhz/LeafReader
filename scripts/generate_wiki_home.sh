@@ -59,6 +59,8 @@ Leaf Reader 的使用入门、工程文档、发布流程和故障排查入口�
 
 [**AI Analysis Cache** - Document indexing, embedding cache, and AI analysis state.](ai-analysis-cache.md){ .card }
 
+[**Book Insights Plan** - Planned reading guides, summaries, mind maps, UI, persistence, and model context budgeting.](document-insights-development-plan.md){ .card }
+
 [**Release Process** - Version bump, package build, signing, appcast, and publish flow.](release-process.md){ .card }
 
 [**Release Checklist** - Pre-release checks for package, update, docs, and runtime assets.](release-checklist.md){ .card }

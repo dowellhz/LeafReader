@@ -19,6 +19,7 @@ WIKI_PAGES=(
   Shortcuts.md
   AI-Chat.md
   AI-Analysis-Cache.md
+  Book-Insights-Plan.md
   Word-Highlights.md
   TTS-And-Read-Aloud.md
   Release-Process.md
@@ -125,6 +126,7 @@ copy_page "reading-notes.md" "Reading-Notes.md"
 copy_page "shortcuts.md" "Shortcuts.md"
 copy_page "ai-chat.md" "AI-Chat.md"
 copy_page "ai-analysis-cache.md" "AI-Analysis-Cache.md"
+copy_page "document-insights-development-plan.md" "Book-Insights-Plan.md"
 copy_page "word-highlights.md" "Word-Highlights.md"
 copy_page "tts.md" "TTS-And-Read-Aloud.md"
 copy_page "release-process.md" "Release-Process.md"
@@ -165,6 +167,7 @@ Leaf Reader Wiki keeps Chinese user documentation and English/engineering docume
 - [开发任务](Development-Tasks)
 - [文档加载](Document-Loading)
 - [AI 分析缓存](AI-Analysis-Cache)
+- [书籍洞察待开发方案](Book-Insights-Plan)
 - [发布流程](Release-Process)
 - [发布检查清单](Release-Checklist)
 - [发布运行手册](Release-Runbook)
@@ -180,6 +183,7 @@ Leaf Reader Wiki keeps Chinese user documentation and English/engineering docume
 - [Development Tasks](Development-Tasks)
 - [Document Loading](Document-Loading)
 - [AI Analysis Cache](AI-Analysis-Cache)
+- [Book Insights Plan](Book-Insights-Plan)
 - [Release Process](Release-Process)
 - [Release Checklist](Release-Checklist)
 - [Release Runbook](Release-Runbook)
@@ -226,6 +230,7 @@ cat > "$WIKI_WORKTREE/_Sidebar.md" <<'EOF'
 - [开发任务](Development-Tasks)
 - [文档加载](Document-Loading)
 - [AI 分析缓存](AI-Analysis-Cache)
+- [书籍洞察待开发方案](Book-Insights-Plan)
 - [发布流程](Release-Process)
 - [发布检查清单](Release-Checklist)
 - [发布运行手册](Release-Runbook)
@@ -241,6 +246,7 @@ cat > "$WIKI_WORKTREE/_Sidebar.md" <<'EOF'
 - [Development Tasks](Development-Tasks)
 - [Document Loading](Document-Loading)
 - [AI Analysis Cache](AI-Analysis-Cache)
+- [Book Insights Plan](Book-Insights-Plan)
 - [Release Process](Release-Process)
 - [Release Checklist](Release-Checklist)
 - [Release Runbook](Release-Runbook)

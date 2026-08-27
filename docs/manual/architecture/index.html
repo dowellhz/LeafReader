@@ -676,6 +676,27 @@
 
 
     <li class="md-nav__item">
+      <a href="../document-insights-development-plan/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    书籍洞察待开发方案
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
       <a href="../code-map/" class="md-nav__link">
 
 
@@ -1139,26 +1160,41 @@
 <ul>
 <li><code>AppDelegate*.swift</code>: app lifecycle, menu, help, update UI.</li>
 <li><code>ReaderWindowController*.swift</code>: reader shell, document opening, navigation, search, AI integration, vocabulary, sessions.</li>
-<li><code>DocumentLoading*.swift</code>: EPUB/DOCX archive handling, HTML generation, shared document helpers.</li>
+<li><code>DocumentLoading*.swift</code> and <code>DOCXPreparedCache.swift</code>: EPUB/DOCX archive handling, shared document helpers, and cancellable DOCX streaming preparation. DOCX preparation extracts only rendering dependencies; prepared output is cached by a content fingerprint, verified before reuse, bounded by entry and byte quotas, and published atomically so concurrent, stale, or interrupted loads cannot replace valid content.</li>
+<li><code>ReaderContentBackend.swift</code>: typed PDFKit and WebKit adapters used by shared navigation and zoom commands while preserving renderer-native behavior.</li>
 <li><code>ProcessRunner.swift</code>: bounded external process execution for archive helpers and other command-line runtimes.</li>
+<li><code>PDFDocumentTextSnapshot.swift</code>: cancellable PDF text extraction and a verified, content-addressed cache reused by whole-document AI indexing. Background extraction and index construction pause briefly during reader interaction.</li>
 <li><code>AIChatPanel*.swift</code>: AI chat UI, request lifecycle, bubble layout, selection handling.</li>
-<li><code>AISettingsPanelController*.swift</code>: settings window, model configuration, AI analysis cache controls, and TTS runtime download controls.</li>
+<li><code>AISettingsPanelController*.swift</code>: settings window, with focused builders for each page and separate speech selection/download extensions.</li>
 <li><code>SpeechPlaybackCoordinator.swift</code>, <code>SpeechRuntimeResourceManager.swift</code>, and <code>RuntimeDownload.swift</code>: local TTS playback, runtime selection, compatibility, and model downloads.</li>
+<li><code>SQLiteTransactionExecutor.swift</code>: shared checked transaction boundary used by SQLite-backed stores.</li>
+<li><code>UserDataBackupService*.swift</code>: versioned user-data packages, live SQLite snapshots, credential-filtered preferences, integrity validation, and journaled cold-start restore/rollback.</li>
+<li><code>AppDelegate+UserDataBackup.swift</code>: backup and restore menu workflow. Pending restores run before reader controllers and database singletons are created.</li>
+<li><code>Resources/reader-web*.js</code>: focused WebKit reader modules for text, marks, search, TTS ranges, selection events, and bridge installation. Web marks share cached normalized text indexes and prefer CSS Custom Highlight ranges, with a DOM-span fallback for older WebKit versions.</li>
 <li><code>RecentDocuments*.swift</code> and <code>RecentBookCardView.swift</code>: bookshelf panel and recent document UI.</li>
+<li><code>DocumentIdentity.swift</code>: streaming content hashes and compatibility mappings that keep document state stable across moves while preventing equal-size, equal-timestamp replacements from inheriting old records.</li>
+<li><code>NetworkConnectivityMonitor.swift</code>: coarse <code>NWPathMonitor</code> state for UI availability. Request fallback decisions use errors from the actual model endpoint; app startup performs no unrelated HTTP reachability probe.</li>
 <li><code>WordRecordSQLiteStore.swift</code> and related stores: persistent word and conversation data.</li>
+<li><code>TextQuoteAnchor.swift</code> and <code>ReaderWindowController+VocabularyHighlights.swift</code>: semantic PDF occurrence identity plus visible-page, bounded-batch annotation materialization. Stored rectangles remain the compatibility fallback for existing records.</li>
 </ul>
 <h2 id="design-rule">Design Rule<a class="headerlink" href="#design-rule" title="Permanent link">&para;</a></h2>
 <p>Large controllers are split by behavior into extensions or focused helper views. New work should prefer adding to an existing focused module instead of growing a general controller file.</p>
+<p>Document opening prioritizes first visible content. PDF cover generation, table-of-contents construction, and persisted mark restoration start only after the reader surface is visible, and every asynchronous result is guarded by the active document generation.</p>
+<p>Document content identity is calculated off the main thread before persistent state is attached. The same streaming pass calculates the historical MD5 needed to discover state after a move. A compatibility registry associates an existing namespace with its first observed content hash, while contradictory cached content proof prevents replacement bytes from claiming metadata-based state.</p>
+<p>Reader selection and automatic background embedding work do not inspect Keychain credentials. Credentials are read only from explicit AI, diagnostics, connection-test, or settings actions. User-data backups exclude all current and legacy API-key preference fields and never copy or replace Keychain items.</p>
 <h2 id="related-files">Related Files<a class="headerlink" href="#related-files" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>mac-app/AppDelegate.swift</code></li>
 <li><code>mac-app/ReaderWindowController.swift</code></li>
 <li><code>mac-app/ReaderWindowController+UI.swift</code></li>
 <li><code>mac-app/DocumentLoading.swift</code></li>
+<li><code>mac-app/DOCXPreparedCache.swift</code></li>
+<li><code>mac-app/ReaderContentBackend.swift</code></li>
 <li><code>mac-app/ProcessRunner.swift</code></li>
 <li><code>mac-app/AIChatPanel.swift</code></li>
 <li><code>mac-app/SpeechPlaybackCoordinator.swift</code></li>
 <li><code>mac-app/SpeechRuntimeResourceManager.swift</code></li>
+<li><code>mac-app/SQLiteTransactionExecutor.swift</code></li>
 <li><code>mac-app/WordRecordSQLiteStore.swift</code></li>
 </ul>
 

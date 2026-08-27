@@ -598,6 +598,27 @@
 
 
     <li class="md-nav__item">
+      <a href="../document-insights-development-plan/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    书籍洞察待开发方案
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
       <a href="../code-map/" class="md-nav__link">
 
 
@@ -1267,8 +1288,9 @@
 <p>Expected:</p>
 <ul>
 <li>Version checks pass.</li>
-<li>Release artifacts are uploaded to GitHub Releases.</li>
-<li><code>main</code> and <code>v&lt;version&gt;</code> are pushed.</li>
+<li><code>v&lt;version&gt;</code> is pushed and a draft GitHub Release receives the artifacts.</li>
+<li>Every draft asset is downloaded and checksum-verified before the release becomes public.</li>
+<li>The public package is downloaded and checksum-verified before <code>main</code> exposes the appcast.</li>
 <li><code>docs/appcast.xml</code>, <code>README.md</code>, and website references are current.</li>
 <li>With <code>--push-wiki</code>, GitHub Wiki and <code>docs/wiki</code> source are updated after publication.</li>
 <li>With <code>--cleanup-releases</code>, old ignored local release artifacts are removed after publication.</li>
@@ -1303,7 +1325,8 @@
 <p>Skip this manual step when <code>publish_release.sh</code> was run with <code>--push-wiki</code>.</p>
 <h2 id="recovery">Recovery<a class="headerlink" href="#recovery" title="Permanent link">&para;</a></h2>
 <ul>
-<li>If GitHub Release upload fails, inspect the existing release and asset list before retrying.</li>
+<li>If upload or verification fails before publication, the script removes the draft release and remote tag. Inspect the local package and retry; the local tag is accepted when it points to the release commit.</li>
+<li>If the release is public but pushing <code>main</code> fails, verify the public asset and recover with <code>git push origin main</code>; do not recreate the release.</li>
 <li>If the appcast is wrong, fix <code>docs/appcast.xml</code>, push <code>main</code>, and re-check the appcast URL.</li>
 <li>If notarization or signing fails, do not publish the appcast entry until the package verifies.</li>
 <li>If the update dialog fails, check <a href="../troubleshooting/">Troubleshooting</a> before changing Sparkle configuration.</li>

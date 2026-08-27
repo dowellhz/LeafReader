@@ -65,6 +65,7 @@ nav:
       - 架构总览: architecture.md
       - 功能地图: feature-map.md
       - 开发任务入口: development-tasks.md
+      - 书籍洞察待开发方案: document-insights-development-plan.md
       - 代码地图: code-map.md
       - 类型索引: type-index.md
   - 功能:
